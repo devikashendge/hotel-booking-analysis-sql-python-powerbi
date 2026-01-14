@@ -1,202 +1,157 @@
-{
- "cells": [
-  {
-   "cell_type": "markdown",
-   "id": "88c27905-edc0-4ebb-b5c3-177a6cb24506",
-   "metadata": {},
-   "source": [
-    "\n",
-    "# 🧾 Hotel Booking Cancellation Analysis | Python & Power BI \n",
-    "\n",
-    "_Analyzing hotel booking data to identify cancellation drivers, pricing behavior, and high-risk customer segments using Python and Power BI._\n",
-    "\n",
-    "---\n",
-    "\n",
-    "## 📌 Table of Contents\n",
-    "- <a href=\"#overview\">Overview</a>\n",
-    "- <a href=\"#business-problem\">Business Problem</a>\n",
-    "- <a href=\"#dataset\">Dataset</a>\n",
-    "- <a href=\"#tools--technologies\">Tools & Technologies</a>\n",
-    "- <a href=\"#project-structure\">Project Structure</a>\n",
-    "- <a href=\"#data-cleaning--preparation\">Data Cleaning & Preparation</a>\n",
-    "- <a href=\"#exploratory-data-analysis-eda\">Exploratory Data Analysis (EDA)</a>\n",
-    "- <a href=\"#research-questions--key-findings\">Research Questions & Key Findings</a>\n",
-    "- <a href=\"#dashboard\">Dashboard</a>\n",
-    "- <a href=\"#how-to-run-this-project\">How to Run This Project</a>\n",
-    "- <a href=\"#final-recommendations\">Final Recommendations</a>\n",
-    "- <a href=\"#key-insights\">Key Insights</a>\n",
-    "- <a href=\"#author--contact\">Author & Contact</a>\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"overview\"></a>Overview</h2>\n",
-    "\n",
-    "Hotel booking cancellations negatively affect revenue, occupancy planning, and operational efficiency.
-This project analyzes historical hotel booking data to uncover patterns behind cancellations, pricing trends, and market segment risks, enabling hotel management to take data-driven actions.\n,
+ # 🧾 Hotel Booking Cancellation Analysis | Python & Power BI 
+    
+_Analyzing hotel booking data to identify cancellation drivers, pricing behavior, and high-risk customer segments using Python and Power BI._
 
-The project demonstrates an end-to-end data analytics workflow:
-Data Cleaning → Analysis → Insights → Interactive Dashboard.\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"business-problem\"></a>Business Problem</h2>\n",
-    "\n",
-    "\n",
-    "- A hotel chain is facing a high volume of booking cancellations, leading to: \n",
-    "- Revenue loss
+---
 
-"-Poor demand forecasting\n",
+## 📌 Table of Contents
 
-"-Inefficient room utilization\n",
+- <a href="#overview">Overview</a>
+- <a href="#business-problem">Business Problem</a>
+- <a href="#dataset">Dataset</a>
+- <a href="#tools--technologies">Tools & Technologies</a>
+- <a href="#project-structure">Project Structure</a>
+- <a href="#data-cleaning--preparation">Data Cleaning & Preparation</a>
+- <a href="#exploratory-data-analysis-eda">Exploratory Data Analysis (EDA)</a>
+- <a href="#research-questions--key-findings">Research Questions & Key Findings</a>
+- <a href="#dashboard">Dashboard</a>
+- <a href="#how-to-run-this-project">How to Run This Project</a>
+- <a href="#final-recommendations">Final Recommendations</a>
+- <a href="#key-insights">Key Insights</a>
+- <a href="#author--contact">Author & Contact</a>
 
-"-Management wants to understand:\n",
+---  
+    
+<h2><a class=\"anchor\" id=\"overview\"></a>Overview</h2>
 
-"-Which hotel types experience higher cancellations\n",
+- Hotel booking cancellations negatively affect revenue, occupancy planning, and operational efficiency.
+This project analyzes historical hotel booking data to uncover patterns behind cancellations, pricing trends, and market segment risks, enabling hotel management to take data-driven actions.
 
-"-Which market segments cancel the most\n",
+- The project demonstrates an end-to-end data analytics workflow:
+Data Cleaning → Analysis → Insights → Interactive Dashboard.
+<h2><a class=\"anchor\" id=\"business-problem\"></a>Business Problem</h2>
 
-"-Whether pricing (ADR) influences cancellations\n",
+- A hotel chain is facing a high volume of booking cancellations, leading to:
+- Revenue loss
+- Poor demand forecasting
+- Inefficient room utilization
+- Management wants to understand:
+- Which hotel types experience higher cancellations
+- Which market segments cancel the most
+- Whether pricing (ADR) influences cancellations
+- How cancellations change over time
+- <h3>Key Business Questions</h3>
+  
+- What is the overall cancellation rate?
+- Do City Hotels or Resort Hotels have higher cancellations?
+- Which market segments contribute most to cancellations?
+- Is there a relationship between Average Daily Rate (ADR) and cancellations?
+- How do pricing and cancellation trends vary over time?
 
-"-How cancellations change over time\n",
-"-Key Business Questions\n",
+<h2><a class=\"anchor\" id=\"dataset\"></a>Dataset</h2>
 
-"-What is the overall cancellation rate?\n",
+- CSV file located in `/data/` folder
+<h2><a class=\"anchor\" id=\"tools--technologies\"></a>Tools & Technologies</h2>
 
-"-Do City Hotels or Resort Hotels have higher cancellations?\n",
+- Python (Pandas, Matplotlib)
+- Power BI (Interactive Visualizations)
+- GitHub
+- CSV Dataset
 
-"-Which market segments contribute most to cancellations?\n",
+<h2><a class=\"anchor\" id=\"project-structure\"></a>Project Structure</h2>
 
-"-Is there a relationship between Average Daily Rate (ADR) and cancellations?\n",
+```
+hotel-booking-cancellation-analysis/
+│
+├── data
+│   └── hotel_booking_cleaned.csv
+|
+├── Scripts
+|      └── hotel_booking_analysis.py
+|
+│
+├── notebooks/               # Jupyter notebooks\n",
+│   ├── hotel_booking_data_analysis.ipynb.ipynb
+│
+│
+├── dashboard/               # Power BI dashboard file
+│   └── hotel_booking_dashboard.pbix
+└── README.md
 
-"-How do pricing and cancellation trends vary over time?\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"dataset\"></a>Dataset</h2>\n",
-    "\n",
-    "- CSV file located in `/data/` folder \n",
-    "\n",
-    "---\n",
-    "\n",
-    "<h2><a class=\"anchor\" id=\"tools--technologies\"></a>Tools & Technologies</h2>\n",
-    "\n",
-    "- Python (Pandas, Matplotlib)\n",
-    "- Power BI (Interactive Visualizations)\n",
-    "- GitHub\n",
-    "-CSV Dataset\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"project-structure\"></a>Project Structure</h2>\n",
-    "\n",
-    "```\n",
-    "hotel-booking-cancellation-analysis/\n",
-    "│\n",
-    "├── data/\n",
-     │   └── hotel_booking_cleaned.csv\n",
-    "|
-    "├── Scripts\n",
-     |      └── hotel_booking_analysis.py\n",
-    "|
-    "│\n",
-    "├── notebooks/                  # Jupyter notebooks\n",
-    "│   ├── hotel_booking_data_analysis.ipynb\n",
-    "│\n",
-    "│\n",
-    "├── dashboard/                  # Power BI dashboard file\n",
-    "│   └── hotel_booking_dashboard.pbix\n",
-     └── README.md
-    "```\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"data-cleaning--preparation\"></a>Data Cleaning & Preparation</h2>\n",
-    "\n",
-    "- Removed duplicate record\n",
-    "- Handled missing values\n",
-    "- Dropped irrelevant and sensitive (PII) columns\n",
-    "- Converted date columns to proper datetime format\n",
-    "- Created derived features such as ADR bands\n",
-    "- Prepared a clean dataset for Power BI reporting\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"exploratory-data-analysis-eda\"></a>Exploratory Data Analysis (EDA)</h2>\n",
-    "\n",
-    "- Cancellation rates by hotel type\n",
-    "- Market segment–wise cancellation behavior\n",
-    "- ADR distribution and pricing patterns\n",
-    "- Time-based trends in pricing and cancellations \n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"research-questions--key-findings\"></a>Research Questions & Key Findings</h2>\n",
-    "\n",
-    "1. City Hotels experience higher cancellation rates than Resort Hotels\n",
-    "2. Online TA and Group segments contribute most to cancellations\n",
-    "3. Higher ADR bookings are more prone to cancellation\n",
-    "4. ADR shows seasonal variation, influencing booking behavior\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"dashboard\"></a>Dashboard</h2>\n",
-    "\n",
-    "- Power BI Dashboard shows:\n",
-    "  - Overall cancellation KPIs \n",
-    "  - Cancellation rate by hotel type and market segment\n",
-    "  - ADR trends over time\n",
-    "  - Interactive filters for deeper analysis\n",
-    "\n",
-    "![hotel-booking-cancellation-analysis]( dashboard/hotel_booking_dashboard.pbix)\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"how-to-run-this-project\"></a>How to Run This Project</h2>\n",
-    "\n",
-    "1. Clone the repository:\n",
-    "```bash\n",
-    "git clone https://github.com/your-username/hotel-booking-cancellation-analysis.git\n",
-    "```\n",
-    "2. Run the Python analysis script:
-    "```bash\n",
-    "python hotel_booking_analysis.py\n",
-    "```\n",
-    "3. **Open the Power BI dashboard:***\n",
-    "        Launch hotel_booking_dashboard.pbix\n",
-    "        Explore insights using interactive visuals\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"final-recommendations\"></a>Final Recommendations</h2>\n",
-    "\n",
-    "- Apply stricter cancellation policies for high-risk segments.\n",
-    "- Offer non-refundable or incentive-based pricing for high-ADR bookings.\n",
-    "- Improve overbooking and forecasting strategies.\n",
-    "- Use historical cancellation trends for better revenue management.\n",
-    "\n",
-    "---\n",
-    "<h2><a class=\"anchor\" id=\"key=insights\"></a>Key Insights</h2>\n",
-    "\n",
-    "This project highlights strong analytical thinking, business understanding, and tool proficiency, making it suitable for data analyst portfolio evaluation.\n",
-    "\n",
-    "<h2><a class=\"anchor\" id=\"author--contact\"></a>Author & Contact</h2>\n",
-    "\n",
-    "**Devika Shendge**  \n",
-    "Data Analyst  \n",
-    "📧 Email: devikashendge009@gmail.com.com  \n",
-    "🔗 [LinkedIn](https://www.linkedin.com/in/devika-shendge-0750183a1/)  \n"
-   ]
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.14.0"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+```
+---
+
+<h2><a class=\"anchor\" id=\"data-cleaning--preparation\"></a>Data Cleaning & Preparation</h2>
+
+- Removed duplicate record.
+- Handled missing values.
+- Dropped irrelevant and sensitive (PII) columns.
+- Converted date columns to proper datetime format.
+- Created derived features such as ADR bands.
+- Prepared a clean dataset for Power BI reporting.
+
+---
+
+<h2><a class=\"anchor\" id=\"exploratory-data-analysis-eda\"></a>Exploratory Data Analysis (EDA)</h2>
+
+- Cancellation rates by hotel type.
+- Market segment–wise cancellation behavior.
+- ADR distribution and pricing patterns.
+- Time-based trends in pricing and cancellations.
+
+---
+
+<h2><a class=\"anchor\" id=\"research-questions--key-findings\"></a>Research Questions & Key Findings</h2>
+    
+1. City Hotels experience higher cancellation rates than Resort Hotels.
+2. Online TA and Group segments contribute most to cancellations.
+3. Higher ADR bookings are more prone to cancellation.
+4. ADR shows seasonal variation, influencing booking behavior.
+
+---
+
+<h2><a class=\"anchor\" id=\"dashboard\"></a>Dashboard</h2>
+
+- Power BI Dashboard shows:
+- Overall cancellation KPIs. 
+- Cancellation rate by hotel type and market segment.
+- ADR trends over time.
+- Interactive filters for deeper analysis.
+![hotel-booking-cancellation-analysis]( dashboard/hotel_booking_dashboard.pbix)
+
+<h2><a class=\"anchor\" id=\"how-to-run-this-project\"></a>How to Run This Project</h2>
+
+1. Clone the repository:
+```bash
+git clone https://github.com/your-username/hotel-booking-cancellation-analysis.git\n",
+```
+2. Run the Python analysis script:
+```bash
+python hotel_booking_analysis.py
+```
+3. **Open the Power BI dashboard:***
+    - Launch hotel_booking_dashboard.pbix
+    - Explore insights using interactive visuals.
+      
+---
+
+<h2><a class=\"anchor\" id=\"final-recommendations\"></a>Final Recommendations</h2>
+
+- Apply stricter cancellation policies for high-risk segments.\n",
+- Offer non-refundable or incentive-based pricing for high-ADR bookings.\n",
+- Improve overbooking and forecasting strategies.\n",
+- Use historical cancellation trends for better revenue management.\n",
+
+---
+<h2><a class=\"anchor\" id=\"key=insights\"></a>Key Insights</h2>
+
+ This project highlights strong analytical thinking, business understanding, and tool proficiency, making it suitable for data analyst portfolio evaluation.
+ 
+---
+
+<h2><a class="anchor" id="author--contact"></a>Author & Contact</h2>
+
+**Devika Shendge**  
+Data Analyst  
+📧 Email: devikashendge009@gmail.com.com  
+🔗 [LinkedIn](https://www.linkedin.com/in/devika-shendge-0750183a1/)  
